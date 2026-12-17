@@ -1,0 +1,6 @@
+{
+  "name": "Daily Cash Flow",
+  "description": "Daily cash flow, party ledger, and day book accounting workspace for tracking client receivables, vendor payables, and payment modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

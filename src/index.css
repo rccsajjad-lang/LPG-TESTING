@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-light-primary: #1F5FBF;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #D8E2FF;
+  --color-light-on-primary-container: #001A42;
+  --color-light-cash-in: #117A43;
+  --color-light-on-cash-in: #FFFFFF;
+  --color-light-cash-in-container: #E6F4EC;
+  --color-light-on-cash-in-container: #0B532D;
+  --color-light-cash-out: #C0392B;
+  --color-light-on-cash-out: #FFFFFF;
+  --color-light-cash-out-container: #FDECEC;
+  --color-light-on-cash-out-container: #8E130C;
+  --color-light-background: #F6F7F9;
+  --color-light-on-background: #111827;
+  --color-light-surface: #F6F7F9;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F0F2F5;
+  --color-light-surface-container: #E8EBF0;
+  --color-light-surface-container-high: #DFE3EA;
+  --color-light-on-surface: #111827;
+  --color-light-on-surface-variant: #4B5563;
+  --color-light-outline: #6B7280;
+  --color-light-outline-variant: #E2E6ED;
+
+  --color-dark-primary: #6BA1FF;
+  --color-dark-on-primary: #002359;
+  --color-dark-primary-container: #1F5FBF;
+  --color-dark-on-primary-container: #E8F0FF;
+  --color-dark-cash-in: #4ADE80;
+  --color-dark-on-cash-in: #00391B;
+  --color-dark-cash-in-container: #0F5132;
+  --color-dark-on-cash-in-container: #BBF7D0;
+  --color-dark-cash-out: #F87171;
+  --color-dark-on-cash-out: #450A0A;
+  --color-dark-cash-out-container: #7F1D1D;
+  --color-dark-on-cash-out-container: #FECACA;
+  --color-dark-background: #0F1216;
+  --color-dark-on-background: #F3F4F6;
+  --color-dark-surface: #0F1216;
+  --color-dark-surface-container-lowest: #171B21;
+  --color-dark-surface-container-low: #1E232B;
+  --color-dark-surface-container: #262C36;
+  --color-dark-surface-container-high: #303744;
+  --color-dark-on-surface: #F3F4F6;
+  --color-dark-on-surface-variant: #9CA3AF;
+  --color-dark-outline: #6B7280;
+  --color-dark-outline-variant: #2D3440;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 12px;
+  --spacing-gutter-lg: 16px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 16px;
+
+  --font-headline: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-label: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.125rem;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: 1.125rem;
+  --text-title-lg--line-height: 1.5rem;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.375rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.125rem;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1rem;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 0.6875rem;
+  --text-label-sm--line-height: 0.875rem;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 500;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}

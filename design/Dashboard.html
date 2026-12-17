@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Daily Cash Flow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7871fefbb69d4271===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1F5FBF',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A42',
+        'light-cash-in': '#117A43',
+        'light-on-cash-in': '#FFFFFF',
+        'light-cash-in-container': '#E6F4EC',
+        'light-on-cash-in-container': '#0B532D',
+        'light-cash-out': '#C0392B',
+        'light-on-cash-out': '#FFFFFF',
+        'light-cash-out-container': '#FDECEC',
+        'light-on-cash-out-container': '#8E130C',
+        'light-background': '#F6F7F9',
+        'light-on-background': '#111827',
+        'light-surface': '#F6F7F9',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F2F5',
+        'light-surface-container': '#E8EBF0',
+        'light-surface-container-high': '#DFE3EA',
+        'light-on-surface': '#111827',
+        'light-on-surface-variant': '#4B5563',
+        'light-outline': '#6B7280',
+        'light-outline-variant': '#E2E6ED',
+        'dark-primary': '#6BA1FF',
+        'dark-on-primary': '#002359',
+        'dark-primary-container': '#1F5FBF',
+        'dark-on-primary-container': '#E8F0FF',
+        'dark-cash-in': '#4ADE80',
+        'dark-on-cash-in': '#00391B',
+        'dark-cash-in-container': '#0F5132',
+        'dark-on-cash-in-container': '#BBF7D0',
+        'dark-cash-out': '#F87171',
+        'dark-on-cash-out': '#450A0A',
+        'dark-cash-out-container': '#7F1D1D',
+        'dark-on-cash-out-container': '#FECACA',
+        'dark-background': '#0F1216',
+        'dark-on-background': '#F3F4F6',
+        'dark-surface': '#0F1216',
+        'dark-surface-container-lowest': '#171B21',
+        'dark-surface-container-low': '#1E232B',
+        'dark-surface-container': '#262C36',
+        'dark-surface-container-high': '#303744',
+        'dark-on-surface': '#F3F4F6',
+        'dark-on-surface-variant': '#9CA3AF',
+        'dark-outline': '#6B7280',
+        'dark-outline-variant': '#2D3440',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- App Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-10 h-10 shrink-0 rounded-md bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          </div>
+          <div class="min-w-0">
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight">Daily Cash Flow</h1>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Design By. Mr. Sajjad Bhatti</p>
+          </div>
+        </div>
+
+        <!-- Desktop Top Tabs -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xs rounded-md border border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="Dashboard.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-primary dark:text-dark-primary shadow-sm font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../clients-vendors/ClientsVendors.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Clients / Vendors</span>
+          </a>
+          <a href="../day-book/DayBook.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Day Book</span>
+          </a>
+        </nav>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-page-margin pt-gutter-lg pb-24 md:pb-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Top KPI Row: Today, This Month, Summary -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card: Today (cash) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Today (cash)</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">17/12/2026</span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash In</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-cash-in dark:text-dark-cash-in tabular-nums">Rs 148,500</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash Out</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-cash-out dark:text-dark-cash-out tabular-nums">Rs 92,000</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Net</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rs 56,500</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card: This month (cash) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">This month (cash)</h2>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dec 2026</span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash In</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-cash-in dark:text-dark-cash-in tabular-nums">Rs 2,415,000</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash Out</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-cash-out dark:text-dark-cash-out tabular-nums">Rs 1,980,500</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Net</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rs 434,500</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card: Summary -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Summary</h2>
+          </header>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Receivable from Clients</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums">Rs 377,000</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Payable to Vendors</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums">Rs 725,000</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Client Advances</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-in dark:text-dark-cash-in tabular-nums">Rs 15,000</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Row: Payment Mode Table + Last 7 Days Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Card: This month by payment mode -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-5 h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">This month by payment mode</h2>
+          </header>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="py-gutter-sm pr-gutter-md">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Mode</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm px-gutter-sm text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-cash-in dark:text-dark-cash-in">Cash In</span>
+                  </th>
+                  <th scope="col" class="py-gutter-sm pl-gutter-sm text-right">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-cash-out dark:text-dark-cash-out">Cash Out</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Cash</span>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-right">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">1,120,000</span>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-right">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-out dark:text-dark-cash-out font-semibold tabular-nums">645,000</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Cheque</span>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-right">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">485,000</span>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-right">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-out dark:text-dark-cash-out font-semibold tabular-nums">520,500</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">IBFT</span>
+                  </td>
+                  <td class="py-gutter-md px-gutter-sm text-right">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">810,000</span>
+                  </td>
+                  <td class="py-gutter-md pl-gutter-sm text-right">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-out dark:text-dark-cash-out font-semibold tabular-nums">815,000</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Card: Last 7 days -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Last 7 days</h2>
+            <div class="flex items-center gap-gutter-lg">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-sm bg-light-cash-in dark:bg-dark-cash-in inline-block"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash In</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-3 h-3 rounded-sm bg-light-cash-out dark:bg-dark-cash-out inline-block"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cash Out</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Grouped Bar Chart -->
+          <div class="grid grid-cols-7 gap-gutter-sm items-end h-44 pt-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+            <!-- 11/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 62%;" title="Cash In: Rs 118,000"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 45%;" title="Cash Out: Rs 85,000"></div>
+              </div>
+            </div>
+            <!-- 12/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 76%;" title="Cash In: Rs 142,000"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 84%;" title="Cash Out: Rs 158,000"></div>
+              </div>
+            </div>
+            <!-- 13/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 52%;" title="Cash In: Rs 98,000"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 36%;" title="Cash Out: Rs 68,000"></div>
+              </div>
+            </div>
+            <!-- 14/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 88%;" title="Cash In: Rs 165,000"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 60%;" title="Cash Out: Rs 112,000"></div>
+              </div>
+            </div>
+            <!-- 15/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 70%;" title="Cash In: Rs 131,000"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 72%;" title="Cash Out: Rs 135,000"></div>
+              </div>
+            </div>
+            <!-- 16/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 94%;" title="Cash In: Rs 178,000"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 55%;" title="Cash Out: Rs 104,000"></div>
+              </div>
+            </div>
+            <!-- 17/12 -->
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <div class="flex items-end gap-1 h-32 w-full justify-center">
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-in dark:bg-dark-cash-in" style="height: 79%;" title="Cash In: Rs 148,500"></div>
+                <div class="w-2.5 sm:w-3.5 rounded-t-sm bg-light-cash-out dark:bg-dark-cash-out" style="height: 49%;" title="Cash Out: Rs 92,000"></div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-7 gap-gutter-sm text-center">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">11/12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">12/12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">13/12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">14/12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">15/12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">16/12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary font-semibold tabular-nums">17/12</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Top 5 Clients & Vendors Row -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Card: Top 5 Clients (Receivable) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Top 5 Clients (Receivable)</h2>
+            <a href="../clients-vendors/ClientsVendors.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">View all</a>
+          </header>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <a href="../party-ledger/PartyLedger.html?party=al-madina" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Al-Madina LPG Centre</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 125,000</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?party=bismillah-gas" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Bismillah Gas &amp; Tandoor</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 84,500</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?party=lahore-pakwan" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Lahore Pakwan House</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 62,000</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?party=qadri-cylinder" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Qadri Cylinder Point</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 48,000</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?party=chaudhry-hotel" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Chaudhry Hotel &amp; Grill</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 35,500</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Card: Top 5 Vendors (Payable) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Top 5 Vendors (Payable)</h2>
+            <a href="../clients-vendors/ClientsVendors.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">View all</a>
+          </header>
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <a href="../party-ledger/PartyLedger.html?type=vendor&amp;party=sui-northern" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Sui Northern LPG Terminal</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 310,000</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?type=vendor&amp;party=pak-arab" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Pak-Arab Gas Bottling Co.</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 185,000</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?type=vendor&amp;party=indus-energy" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Indus Energy Distributors</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 112,000</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?type=vendor&amp;party=mehran-bowzers" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Mehran LPG Bowzers</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 76,500</span>
+            </a>
+            <a href="../party-ledger/PartyLedger.html?type=vendor&amp;party=ravi-cylinder" class="py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low px-gutter-sm -mx-gutter-sm rounded-DEFAULT transition-colors duration-state-change">
+              <span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Ravi Cylinder Works</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-cash-out dark:text-dark-cash-out tabular-nums shrink-0">Rs 41,500</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Card: Recent cash entries (last 8 entries) -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col">
+        <header class="px-gutter-lg pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Recent cash entries</h2>
+          <a href="../day-book/DayBook.html" data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">Open Day Book</a>
+        </header>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant dark:border-dark-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Date</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Party / details</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-cash-in dark:text-dark-cash-in">Cash In</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md text-right whitespace-nowrap">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-cash-out dark:text-dark-cash-out">Cash Out</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">17/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Al-Madina LPG Centre · IBFT · 45.4kg × 6</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">65,000</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">17/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Sui Northern LPG Terminal · Cheque #44192</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-out dark:text-dark-cash-out font-semibold tabular-nums">92,000</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">17/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Bismillah Gas &amp; Tandoor · Cash · Morning delivery</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">52,500</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">17/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Lahore Pakwan House · Cash · Installment</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">31,000</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">16/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Pak-Arab Gas Bottling Co. · IBFT #88921</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-out dark:text-dark-cash-out font-semibold tabular-nums">104,000</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">16/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Qadri Cylinder Point · Cash · 11.8kg × 20</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">74,000</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">16/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Sadiq Commercial Kitchen · IBFT · Advance</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-in dark:text-dark-cash-in font-semibold tabular-nums">104,000</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-gutter-md whitespace-nowrap"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">15/12/2026</span></td>
+                <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Indus Energy Distributors · Cash · Refill</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">—</span></td>
+                <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap"><span data-design-text-token="body-md" class="font-body text-body-md text-light-cash-out dark:text-dark-cash-out font-semibold tabular-nums">135,000</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-t border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-3">
+      <a href="Dashboard.html" aria-current="page" class="flex flex-col items-center justify-center py-gutter-sm gap-gutter-xs text-light-primary dark:text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold">Dashboard</span>
+      </a>
+      <a href="../clients-vendors/ClientsVendors.html" class="flex flex-col items-center justify-center py-gutter-sm gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Clients / Vendors</span>
+      </a>
+      <a href="../day-book/DayBook.html" class="flex flex-col items-center justify-center py-gutter-sm gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Day Book</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      try {
+        if (localStorage.getItem('dcf-theme') === 'dark') applyTheme(true);
+      } catch (e) {}
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const isDark = !document.documentElement.classList.contains('dark');
+          applyTheme(isDark);
+          try {
+            localStorage.setItem('dcf-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
